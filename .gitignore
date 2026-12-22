@@ -1,0 +1,9 @@
+/maze-solver
+/maze-tests
+*.exe
+*.o
+*.obj
+/build/
+.vscode/
+.idea/
+.DS_Store
