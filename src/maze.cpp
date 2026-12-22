@@ -1,5 +1,7 @@
 #include "maze.hpp"
 
+#include <algorithm>
+#include <array>
 #include <deque>
 #include <stdexcept>
 #include <utility>
@@ -65,7 +67,11 @@ std::optional<Solution> solve(Maze maze, Algorithm algorithm) {
     const Cell start = validate(maze);
     const int rows = static_cast<int>(maze.size());
     const int cols = static_cast<int>(maze.front().size());
-    const Cell directions[] = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+    std::array<Cell, 4> directions{{{0, 1}, {1, 0}, {0, -1}, {-1, 0}}};
+    if (algorithm == Algorithm::DFS) {
+        // Preserva a prioridade da pilha: cima, esquerda, baixo e direita.
+        std::reverse(directions.begin(), directions.end());
+    }
 
     // Um predecessor definido indica que a busca ja descobriu a celula.
     std::vector<std::vector<Cell>> parent(rows, std::vector<Cell>(cols, {-1, -1}));
@@ -99,7 +105,10 @@ std::optional<Solution> solve(Maze maze, Algorithm algorithm) {
             if (algorithm == Algorithm::BFS) {
                 pending.push_back({r, c});
             } else {
+                // Retoma a célula atual só depois de explorar todo o ramo escolhido.
+                pending.push_front(current);
                 pending.push_front({r, c});
+                break;
             }
         }
     }

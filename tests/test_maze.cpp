@@ -23,6 +23,15 @@ int main() {
     check(dfs && dfs->steps == 8 && dfs->maze == Maze{"S...E", "*###*", "*****"},
           "DFS percorre o ramo inferior");
 
+    // O ramo inferior deve poder chegar à célula à direita de S pelo ciclo.
+    const Maze cycle{"S.E", "..#"};
+    const auto cycleDfs = solve(cycle, Algorithm::DFS);
+    check(cycleDfs && cycleDfs->steps == 4 && cycleDfs->maze == Maze{"S*E", "**#"},
+          "DFS explora o ramo inferior antes de voltar ao inicio");
+    const auto cycleBfs = solve(cycle, Algorithm::BFS);
+    check(cycleBfs && cycleBfs->steps == 2 && cycleBfs->maze == Maze{"S*E", "..#"},
+          "BFS preserva o caminho curto no ciclo");
+
     for (auto algorithm : {Algorithm::BFS, Algorithm::DFS}) {
         check(!solve({"S#", "#E"}, algorithm), "sem caminho diagonal");
         const auto adjacent = solve({"ES"}, algorithm);
