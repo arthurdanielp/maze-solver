@@ -1,0 +1,24 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Compilação e testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Compilar o Maze Solver
+        run: g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/main.cpp src/maze.cpp -o maze-solver
+
+      - name: Compilar os testes
+        run: g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_maze.cpp src/maze.cpp -o maze-tests
+
+      - name: Executar os testes
+        run: ./maze-tests

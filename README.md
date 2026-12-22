@@ -1,5 +1,6 @@
 # Maze Solver
 
+[![CI](https://github.com/arthurdanielp/maze-solver/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/arthurdanielp/maze-solver/actions/workflows/ci.yml)
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-287745)](LICENSE)
 
