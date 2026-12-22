@@ -1,12 +1,24 @@
 # Maze Solver
 
 [![CI](https://github.com/arthurdanielp/maze-solver/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/arthurdanielp/maze-solver/actions/workflows/ci.yml)
+[![Última release](https://img.shields.io/github/v/release/arthurdanielp/maze-solver)](https://github.com/arthurdanielp/maze-solver/releases/latest)
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-287745)](LICENSE)
 
 O Maze Solver lê um labirinto de um arquivo de texto, encontra uma rota entre `S` e `E` e exibe o caminho e o número de passos no terminal. O projeto usa **C++17** e apenas a biblioteca padrão.
 
-## Como executar
+## Download para Windows
+
+**[Baixar o Maze Solver para Windows x64 (.exe)](https://github.com/arthurdanielp/maze-solver/releases/latest/download/maze-solver-windows-x64.exe)**
+
+Salve o [labirinto de exemplo](https://raw.githubusercontent.com/arthurdanielp/maze-solver/main/examples/maze.txt) como `maze.txt` na mesma pasta do executável. Abra o PowerShell nessa pasta e execute um dos comandos abaixo.
+
+```powershell
+.\maze-solver-windows-x64.exe bfs maze.txt
+.\maze-solver-windows-x64.exe dfs maze.txt
+```
+
+## Como compilar e executar
 
 É necessário um compilador com suporte a C++17. Os comandos abaixo usam o G++ e devem ser executados na raiz do projeto.
 
