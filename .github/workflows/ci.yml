@@ -22,3 +22,59 @@ jobs:
 
       - name: Executar os testes
         run: ./maze-tests
+
+  windows:
+    name: Windows x64
+    runs-on: windows-2022
+    outputs:
+      version: ${{ steps.tag.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Compilar e testar com MSVC
+        shell: cmd
+        run: |
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          cl /nologo /std:c++17 /EHsc /O2 /MT /Iinclude src\main.cpp src\maze.cpp /Fe:maze-solver-windows-x64.exe || exit /b 1
+          cl /nologo /std:c++17 /EHsc /O2 /MT /Iinclude tests\test_maze.cpp src\maze.cpp /Fe:maze-tests.exe || exit /b 1
+          maze-tests.exe || exit /b 1
+          maze-solver-windows-x64.exe bfs examples\maze.txt || exit /b 1
+          maze-solver-windows-x64.exe dfs examples\maze.txt || exit /b 1
+
+      - name: Identificar tag de versão
+        id: tag
+        if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "version=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: steps.tag.outputs.version != ''
+        with:
+          name: windows-x64
+          path: maze-solver-windows-x64.exe
+          if-no-files-found: error
+
+  release:
+    needs: [build-and-test, windows]
+    if: needs.windows.outputs.version != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-x64
+
+      - name: Publicar release com o executável
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.windows.outputs.version }}
+        run: |
+          gh release create "$VERSION" maze-solver-windows-x64.exe \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Maze Solver $VERSION" --generate-notes

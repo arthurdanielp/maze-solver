@@ -75,6 +75,17 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_maze.cpp src/maze.c
 
 Os testes verificam as rotas de BFS e DFS, a contagem de passos, extremos adjacentes, becos sem saída, ausência de caminho e rejeição de entradas inválidas.
 
+## Publicar uma versão
+
+Para publicar uma versão estável, crie uma tag no formato `vX.Y.Z` no commit desejado e envie a tag ao GitHub. Exemplo para a versão `v1.0.1`:
+
+```sh
+git tag v1.0.1
+git push origin v1.0.1
+```
+
+Depois que os testes passam no Ubuntu e no Windows, o GitHub Actions cria a release com notas automáticas e anexa `maze-solver-windows-x64.exe`. Branches e tags de pré-lançamento, como `v1.0.1-rc.1`, não publicam releases.
+
 ## Licença
 
 Distribuído sob a [licença MIT](LICENSE).
