@@ -77,14 +77,14 @@ Os testes verificam as rotas de BFS e DFS, a contagem de passos, extremos adjace
 
 ## Publicar uma versão
 
-Para publicar uma versão estável, crie uma tag no formato `vX.Y.Z` no commit desejado e envie a tag ao GitHub. Exemplo para a versão `v1.0.1`:
+No commit que deseja publicar, escolha uma tag inédita no formato `vX.Y.Z`. Substitua `v1.0.3` nos dois comandos abaixo pela versão escolhida.
 
 ```sh
-git tag v1.0.1
-git push origin v1.0.1
+git tag v1.0.3
+git push origin v1.0.3
 ```
 
-Depois que os testes passam no Ubuntu e no Windows, o GitHub Actions cria a release com notas automáticas e anexa `maze-solver-windows-x64.exe`. Branches e tags de pré-lançamento, como `v1.0.1-rc.1`, não publicam releases.
+Depois que os testes passam no Ubuntu e no Windows, o GitHub Actions cria a release com notas automáticas e anexa `maze-solver-windows-x64.exe`. Branches e tags de pré-lançamento, como `v1.0.3-rc.1`, não publicam releases.
 
 ## Licença
 
